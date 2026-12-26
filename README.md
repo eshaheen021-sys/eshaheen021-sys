@@ -1,50 +1,45 @@
-<h1 align="center">Hi there 👋, I'm Emad Abdelrahman!</h1>
-
-<h3 align="center">A Software Engineering Student passionate about Full-Stack Web Development 🚀</h3>
-
----
-
-<img width="200" align="right" alt="Github" src="https://user-images.githubusercontent.com/48678280/88862734-4903af80-d201-11ea-968b-9c939d88a37c.gif" />
-
-### 👨‍💻 About Me
-
-- 🎓 Studying **Software Engineering** at **OSTİM Technical University**.
-- 💻 Focusing on **Full-Stack Web Development** and Web Applications.
-- ⚙️ Interested in Database Systems, SQL, and Software Architecture.
-- 🚀 Continuously building projects and improving my development skills.
-- 📫 How to reach me: **eshaheen021@gmail.com**
-
----
-
-### 🛠️ Languages and Tools:
-
-**Programming Languages:**
-<p>
-  <img src="https://img.shields.io/badge/javascript-%23F7DF1E.svg?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/python-%233776AB.svg?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/c++-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white" alt="C++" />
+<h1 align="center">Emad Shaheen</h1>
+<p align="center"><strong>Frontend Developer</strong> &nbsp;·&nbsp; Software Engineering Student at OSTİM Technical University</p>
+<p align="center">
+  <a href="https://emad-portfolio.site.je/index.php"><strong>Portfolio ↗</strong></a> &nbsp; / &nbsp;
+  <a href="https://www.linkedin.com/in/emad-gaheen-74b053338/">LinkedIn</a> &nbsp; / &nbsp;
+  <a href="mailto:eshaheen021@gmail.com">Email</a>
 </p>
 
-**Web & Databases:**
+I build web interfaces and study how the services behind them work. On Carevo, I focused on helping applicants follow their job applications. On CloudPilot, I worked on a different question: how can we tell which server answered a request?
+
+## Selected work
+
+### [CloudPilot](https://github.com/eshaheen021-sys/CloudPilot) · Service monitoring
+
+Our team is exploring what happens when one of two web servers goes offline. I built the demo page and a FastAPI health endpoint that returns the name of the responding instance. With the demo running locally, you can check it from a terminal.
+
+```console
+$ curl -s http://127.0.0.1:8001/health
+{"status":"ok","instance":"web-01"}
+```
+
+[Explore the demo code →](https://github.com/eshaheen021-sys/CloudPilot/tree/feat/cp-02-demo-health/demo)
+
+### [Carevo](https://github.com/mohamadsaid79/Carevo-Project) · Recruitment platform
+
+I worked on the application details page and dashboard navigation in Laravel Blade. I also adapted the admin sidebar and the user and skill management tables for smaller screens.
+
+[See my project notes →](https://emad-portfolio.site.je/index.php#work)
+
+## Tools I use
+
+| Area | Technologies |
+| --- | --- |
+| Frontend | JavaScript, HTML, CSS, Blade |
+| Backend & data | PHP, Laravel, Python, FastAPI, MySQL, SQLite |
+| Development | Git, GitHub, Docker Compose |
+
+## What I’m learning
+
+I'm studying platform engineering and system design. My next Bash project will monitor a server and schedule backups. I’ll test it by restoring files from the latest backup.
+
 <p>
-  <img src="https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
-  <img src="https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" />
-  <img src="https://img.shields.io/badge/mysql-%234479A1.svg?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL" />
+  <a href="https://github.com/eshaheen021-sys/CloudPilot/commits/feat/cp-02-demo-health/"><img alt="Latest CloudPilot demo commit" src="https://img.shields.io/github/last-commit/eshaheen021-sys/CloudPilot/feat%2Fcp-02-demo-health?label=CloudPilot&amp;style=flat-square&amp;color=0e7490"></a>
+  <a href="https://github.com/eshaheen021-sys?tab=followers"><img alt="GitHub followers" src="https://img.shields.io/github/followers/eshaheen021-sys?label=Followers&amp;style=flat-square&amp;color=0e7490"></a>
 </p>
-
-**Tools & Platforms:**
-<p>
-  <img src="https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white" alt="Git" />
-  <img src="https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-</p>
-
----
-
-## 🤝 Connect with Me
-
-<div align="center">
-  
-  [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com)
-  [![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:your-email@example.com)
-  
-</div>
