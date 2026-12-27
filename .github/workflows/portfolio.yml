@@ -1,0 +1,37 @@
+name: Refresh portfolio
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/portfolio.yml', 'scripts/**']
+permissions:
+  contents: write
+concurrency:
+  group: portfolio-refresh
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.repository == 'eshaheen021-sys/eshaheen021-sys' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node --test scripts/portfolio.test.cjs
+      - run: node scripts/portfolio.cjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Publish changed cards only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add README.md assets/auto/
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh portfolio projects'
+          gh auth setup-git
+          git push origin HEAD:main
