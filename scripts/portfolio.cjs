@@ -1,6 +1,5 @@
 const fs = require('node:fs');
 const {execFileSync} = require('node:child_process');
-const [em, glyphs] = require('./glyphs.json');
 const owner = 'eshaheen021-sys';
 const folder = 'assets/auto';
 const start = '<!-- portfolio:start -->', end = '<!-- portfolio:end -->';
@@ -37,35 +36,39 @@ function cover(r) {
   if(buf.subarray(0,8).toString('hex')!=='89504e470d0a1a0a') return '';
   return buf.subarray(0,-3).toString('base64');
 }
-function title(name,x,size) {
-  const letters=[...name].map((c,i)=>'<path transform="translate('+i*em+' 0)" d="'+glyphs[c]+'"/>').join('');
-  return '<g transform="translate('+x+' 58) scale('+size/em+' '+(-size/em)+')" fill="#fff1d8">'+letters+'</g>';
-}
-function card(r,index,wide,png) {
-  const w=wide?1120:560, left=index%2?8:20, x=left+24;
-  const name=clip(r.name,wide?36:20);
-  const desc=escape(clip((r.description||r.language||'GitHub project').replace(/[\x00-\x1f]/g,' '),wide?67:31));
-  const preview=png?'<image x="0" y="0" width="484" height="295" xlink:href="data:image/png;base64,'+png+'"/>':
-    '<rect width="484" height="295" fill="#191931"/><path fill="#d5a7fa" d="M34 32h12v12H34zM56 32h12v12H56zM78 32h12v12H78zM380 70h8v8h-8zM412 112h6v6h-6z"/><text x="242" y="158" text-anchor="middle" font-size="66" fill="#ffe9cf">&lt;/&gt;</text><text x="242" y="228" text-anchor="middle" fill="#cda9ff" font-size="26">'+escape(r.language||'GitHub')+'</text>';
-  return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+w+'" height="437" viewBox="0 0 '+w+' 437" font-family="monospace">'+
-    '<rect width="100%" height="100%" fill="#0e101a"/><rect x="'+left+'" y="7" width="'+(w-(wide?40:28))+'" height="417" rx="14" fill="#151322" stroke="#bd92e8" stroke-width="2"/>'+
-    title(name,x,Math.min(26,(w-195)/name.length))+
-    '<text x="'+x+'" y="94" font-size="23" fill="#e1ddea">'+desc+'</text><text x="'+(w-142)+'" y="57" fill="#d4a6ff" font-size="24">Code ↗</text>'+
-    '<g transform="translate('+(wide?318:x)+' 113)">'+preview+'</g></svg>';
+function card(r,number,preview,mime='png') {
+  const name=escape(clip(r.name,30));
+  const size=Math.min(52,Math.max(23,320/(name.length*.59)));
+  const description=escape(clip(r.description||r.language||'GitHub project',26));
+  const media=preview?
+    `<image x="568" y="18" width="526" height="320" preserveAspectRatio="xMidYMid meet" xlink:href="data:image/${mime};base64,${preview}"/>`:
+    `<rect x="568" y="18" width="526" height="320" rx="9" fill="#111"/>
+    <text x="831" y="169" text-anchor="middle" font-family="monospace" font-size="64" fill="white">&lt;/&gt;</text>
+    <text x="831" y="235" text-anchor="middle" font-size="32" fill="#ccc">${escape(r.language||'GitHub')}</text>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="356" viewBox="0 0 1120 356" font-family="Arial, sans-serif">
+  <defs><linearGradient id="panel" x2="1" y2="1"><stop stop-color="#696969"/><stop offset="1" stop-color="#191919"/></linearGradient></defs>
+  <rect width="1120" height="356" fill="#fafafa"/>
+  <path d="M28 1H1100M164 20V335" stroke="#333" stroke-width="1.6"/>
+  <path d="M555 2H1120V341H425Z" fill="url(#panel)"/>
+  <text x="28" y="135" font-size="100" textLength="111" lengthAdjust="spacingAndGlyphs" stroke="#fafafa" stroke-width="4">${String(number).padStart(2,'0')}</text>
+  <text x="186" y="135" font-weight="700" font-size="${size}" letter-spacing="-1.2"${name.length>21?' textLength="304" lengthAdjust="spacingAndGlyphs"':''}>${name}</text>
+  <text x="187" y="184" fill="#404040" font-size="23"${description.length>21?' textLength="280" lengthAdjust="spacingAndGlyphs"':''}>${description}</text>
+  <path d="M187 221h82v51h-82z"/>
+  <path d="M206 246h43m-14-14 14 14-14 14" fill="none" stroke="#fff" stroke-width="2.5"/>
+  ${media}</svg>`;
 }
 function build(repos,readme,load=cover) {
   if(readme.split(start).length!==2 || readme.split(end).length!==2 || readme.indexOf(end)<readme.indexOf(start)) throw Error('Check README markers');
   const files={}, items=selected(repos);
   const html=items.map((r,i)=>{
-    const wide=i%2===0 && i===items.length-1;
     const path='repo-'+r.id+'.svg';
     let png='';
     try { png=load(r); } catch(e) {
       console.warn('Preview unavailable for '+r.name);
       if(fs.existsSync(folder+'/'+path)) png=fs.readFileSync(folder+'/'+path,'utf8').match(/base64,([A-Za-z0-9+/=]+)/)?.[1]||'';
     }
-    files[path]=card(r,i,wide,png);
-    return '<a href="https://github.com/'+owner+'/'+r.name+'"><img align="top" width="'+(wide?100:50)+'%" src="./'+folder+'/'+path+'" alt="'+r.name+' · View code"></a>';
+    files[path]=card(r,i+4,png);
+    return '<a href="https://github.com/'+owner+'/'+r.name+'"><img align="top" width="100%" src="./'+folder+'/'+path+'" alt="'+r.name+' · View code"></a>';
   }).join('');
   return {files,md:readme.split(start)[0]+start+html+end+readme.split(end)[1]};
 }
@@ -78,4 +81,4 @@ if(require.main===module){
   fs.writeFileSync('README.md',md);
   console.log('Tagged:',repos.filter(r=>r.topics.includes('portfolio')).map(r=>r.name),'Automatic cards:',Object.keys(files).length);
 }
-module.exports={build,selected};
+module.exports={build,selected,card};

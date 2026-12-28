@@ -14,9 +14,10 @@ test('add, repeat and remove without changing surrounding content',()=>{
   assert.deepEqual(render([sample],one.md),one);
   assert.deepEqual(render([],one.md),{files:{},md});
 });
-test('two columns, odd final row and image support',()=>{
+test('full-width numbered monochrome cards and image support',()=>{
   const three=build([sample,{...sample,id:13,name:'alpha'},{...sample,id:14,name:'beta'}],md,()=>'AAAA');
-  assert.equal(three.md.match(/50%/g).length,2);
+  assert.equal(three.md.match(/100%/g).length,3);
+  assert.match(three.files["repo-14.svg"],/>04<\/text>/);
   assert.match(three.files['repo-13.svg'],/base64,AAAA/);
   assert.throws(()=>render([],'No markers'));
 });
